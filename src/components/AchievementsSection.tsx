@@ -1,5 +1,14 @@
-import { motion } from "framer-motion";
-import { Award, Briefcase, FolderKanban, ShieldCheck, Trophy } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Award,
+  Briefcase,
+  Eye,
+  FolderKanban,
+  ShieldCheck,
+  Trophy,
+  X,
+} from "lucide-react";
 import { portfolioConfig } from "../data/portfolio";
 import { SectionHeading } from "./SectionHeading";
 
@@ -18,13 +27,19 @@ function CategoryIcon({ id }: { id: string }) {
 }
 
 export function AchievementsSection() {
+  const [activeCertificate, setActiveCertificate] = useState<{
+    title: string;
+    meta: string;
+    image: string;
+  } | null>(null);
+
   return (
     <section id="achievements" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Experience & Achievements"
           title="Verified milestones and practical builds."
-          subtitle="Structured across academic projects, freelance web work, hackathons, and technical certificates—with zero fabricated claims."
+          subtitle="Structured across academic projects, freelance web work, hackathons, and verified certificates."
         />
 
         <div className="grid gap-6 lg:grid-cols-2">
@@ -84,6 +99,22 @@ export function AchievementsSection() {
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                       {entry.detail}
                     </p>
+                    {entry.certificateImage && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveCertificate({
+                            title: entry.heading,
+                            meta: entry.meta,
+                            image: entry.certificateImage!,
+                          })
+                        }
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Certificate
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>
@@ -91,7 +122,56 @@ export function AchievementsSection() {
           ))}
         </div>
       </div>
+
+      {/* Certificate Image Preview Modal */}
+      <AnimatePresence>
+        {activeCertificate && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#020617]/85 p-4 backdrop-blur-md"
+            onClick={() => setActiveCertificate(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeCertificate.title}
+              className="glass-panel w-full max-w-3xl overflow-hidden rounded-3xl p-5 sm:p-6"
+            >
+              <div className="flex items-start justify-between gap-4 pb-4">
+                <div>
+                  <span className="font-mono text-xs text-cyan-300">
+                    {activeCertificate.meta}
+                  </span>
+                  <h3 className="mt-1 font-display text-lg font-bold text-white sm:text-xl">
+                    {activeCertificate.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveCertificate(null)}
+                  className="rounded-xl border border-white/10 bg-slate-900/80 p-2 text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
+                  aria-label="Close certificate preview"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950">
+                <img
+                  src={activeCertificate.image}
+                  alt={activeCertificate.title}
+                  className="max-h-[72vh] w-full object-contain"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
-

@@ -39,6 +39,7 @@ export interface AchievementCategory {
     heading: string;
     meta: string;
     detail: string;
+    certificateImage?: string;
     isPlaceholder?: boolean;
   }[];
 }
@@ -384,34 +385,48 @@ export const portfolioConfig = {
     {
       id: "hackathons",
       title: "Hackathon Participation",
-      badge: "Editable Slot",
-      verified: false,
+      badge: "Verified Hackathons",
+      verified: true,
       summary:
-        "Space reserved for verified hackathon events, team builds, and dates — update in src/data/portfolio.ts.",
+        "Hands-on collaborative problem solving and rapid prototyping across Vidyalankar Polytechnic hackathons.",
       entries: [
         {
-          heading: "Add Verified Hackathon Participation",
-          meta: "Event Name • Year • Role",
+          heading: "Smart India Hackathon 2026 — Internal Hackathon",
+          meta: "Vidyalankar Polytechnic • 22 Aug 2026",
           detail:
-            "Placeholder kept honest: add your official hackathon name, project built, and participation details here.",
-          isPlaceholder: true,
+            "Participated with Team Twisted Minds in the Internal Hackathon 2026 for Smart India Hackathon 2026 (Certificate Code: IH26-PAR-287).",
+          certificateImage: "/certificates/sih-internal-hackathon-2026.jpg",
+        },
+        {
+          heading: "Industrial Hackathon 2026 — TechShala",
+          meta: "TechShala, Vidyalankar Polytechnic • 25 Mar 2026",
+          detail:
+            "Participated in the Industrial Hackathon 2026 organized by TechShala at Vidyalankar Polytechnic (ID: TS-2026-3E4121).",
+          certificateImage: "/certificates/industrial-hackathon-2026.jpg",
         },
       ],
     },
     {
       id: "certificates",
       title: "Technical Certificates",
-      badge: "Editable Slot",
-      verified: false,
+      badge: "Verified Credentials",
+      verified: true,
       summary:
-        "Space reserved for verified technical certifications and course completions — update in src/data/portfolio.ts.",
+        "Official certificates of participation issued by Vidyalankar Polytechnic and TechShala.",
       entries: [
         {
-          heading: "Add Verified Technical Certificate",
-          meta: "Issuer • Credential / Year",
+          heading: "SIH Internal Hackathon 2026 — Certificate",
+          meta: "Code: IH26-PAR-287 • 22 Aug 2026",
           detail:
-            "Placeholder kept honest: list verified certificates (e.g., C/C++, Web Development, AI) with credential links here.",
-          isPlaceholder: true,
+            "Awarded to Yashas Gaikwad (Team Twisted Minds) by Vidyalankar Polytechnic.",
+          certificateImage: "/certificates/sih-internal-hackathon-2026.jpg",
+        },
+        {
+          heading: "Industrial Hackathon 2026 — Certificate",
+          meta: "ID: TS-2026-3E4121 • 25 Mar 2026",
+          detail:
+            "Awarded to Yashas Gaikwad by TechShala, Vidyalankar Polytechnic.",
+          certificateImage: "/certificates/industrial-hackathon-2026.jpg",
         },
       ],
     },
