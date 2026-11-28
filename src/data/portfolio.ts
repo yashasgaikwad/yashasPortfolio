@@ -240,6 +240,25 @@ export const portfolioConfig = {
       status: "Brand Website • Live Demo",
     },
     {
+      id: "annas-south-indian-food",
+      title: "Anna's South Indian Food — Digital Menu",
+      category: "Restaurant Digital Menu",
+      summary:
+        "Luxury dark-espresso and burnished-gold digital menu website crafted for Anna's South Indian Food at Mittal Industry, Marol Naka, Mumbai.",
+      description:
+        "Built a mobile-ready digital menu experience with refined editorial typography (Cormorant Garamond & Plus Jakarta Sans), smooth transitions, and a rich espresso-and-gold visual theme, deployed live on Vercel.",
+      highlights: [
+        "Editorial digital menu UI with dark espresso and burnished gold styling",
+        "Responsive layout crafted for fast mobile browsing at Marol Naka, Mumbai",
+        "Deployed live on Vercel with custom metadata and smooth animations",
+      ],
+      techStack: ["HTML", "CSS", "JavaScript", "Vercel"],
+      thumbnail: "/projects/annas-south-indian-food.svg",
+      githubUrl: null,
+      liveUrl: "https://annas-south-indian-food-yashas18.vercel.app/",
+      status: "Brand Website • Live on Vercel",
+    },
+    {
       id: "personal-websites",
       title: "Personal & Business Website Projects",
       category: "Freelance Web Design",
@@ -347,6 +366,12 @@ export const portfolioConfig = {
           meta: "Brand Project • HTML / Tailwind CSS / JavaScript",
           detail:
             "Built an interactive cloud-kitchen storefront with a 26-item filterable menu, Small/BIG size selector, smart cart drawer, and WhatsApp order generator.",
+        },
+        {
+          heading: "Anna's South Indian Food — Digital Menu",
+          meta: "Brand Project • HTML / CSS / Vercel",
+          detail:
+            "Designed and deployed a live digital menu website (annas-south-indian-food-yashas18.vercel.app) for a Mumbai eatery.",
         },
         {
           heading: "Business & Brand Websites",
