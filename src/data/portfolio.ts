@@ -1,8 +1,8 @@
 export interface SkillItem {
   name: string;
-  category: "Programming" | "Web Development" | "Creative Skills";
+  category: "Programming" | "Web Development";
   focus: string;
-  iconKey: "terminal" | "cpu" | "code" | "palette" | "sparkles" | "film";
+  iconKey: "terminal" | "cpu" | "code" | "palette" | "sparkles";
 }
 
 export interface ProjectItem {
@@ -154,12 +154,6 @@ export const portfolioConfig = {
       category: "Web Development",
       focus: "Interactive DOM experiences, client logic & dynamic web interfaces",
       iconKey: "sparkles",
-    },
-    {
-      name: "Video Editing",
-      category: "Creative Skills",
-      focus: "Visual storytelling, pacing, cuts & polished digital media edits",
-      iconKey: "film",
     },
   ] as SkillItem[],
 

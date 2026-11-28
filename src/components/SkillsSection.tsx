@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Code2, Cpu, Film, Palette, Sparkles, Terminal } from "lucide-react";
+import { Code2, Cpu, Palette, Sparkles, Terminal } from "lucide-react";
 import { portfolioConfig, type SkillItem } from "../data/portfolio";
 import { SectionHeading } from "./SectionHeading";
 
@@ -8,7 +8,6 @@ const CATEGORIES: Array<"All" | SkillItem["category"]> = [
   "All",
   "Programming",
   "Web Development",
-  "Creative Skills",
 ];
 
 function SkillIcon({ iconKey }: { iconKey: SkillItem["iconKey"] }) {
@@ -24,8 +23,6 @@ function SkillIcon({ iconKey }: { iconKey: SkillItem["iconKey"] }) {
       return <Palette className={base} />;
     case "sparkles":
       return <Sparkles className={base} />;
-    case "film":
-      return <Film className={base} />;
   }
 }
 
@@ -44,8 +41,8 @@ export function SkillsSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="Skills & Technologies"
-            title="Core technical & creative toolkit."
-            subtitle="Verified hands-on technologies I work with across systems programming, web interfaces, and digital media."
+            title="Core technical toolkit."
+            subtitle="Verified hands-on technologies I work with across systems programming and web interfaces."
           />
 
           <div
