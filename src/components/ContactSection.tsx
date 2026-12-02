@@ -134,6 +134,7 @@ export function ContactSection() {
           subject: trimmed.subject,
           _subject: `[Portfolio] ${trimmed.subject}`,
           _replyto: trimmed.email,
+          _template: "table",
           message: trimmed.message,
         }),
       });
@@ -154,13 +155,16 @@ export function ContactSection() {
       });
     } catch (err) {
       const mailtoUrl = buildMailtoUrl(trimmed);
-      const errMsg =
+      const rawMsg =
         err instanceof Error && err.message
           ? err.message
           : "Could not deliver message right now.";
+      const isActivationNeeded = /activation|activate/i.test(rawMsg);
       setSubmitStatus({
         state: "fallback",
-        info: `${errMsg} You can also send your message directly via your email app below.`,
+        info: isActivationNeeded
+          ? "One-time activation needed: open yashasgaikwad17@gmail.com (check Inbox & Spam) and click the 'Activate Form' link from FormSubmit. Meanwhile, you can send via your email app below."
+          : `${rawMsg} You can also send your message directly via your email app below.`,
         mailtoUrl,
       });
     }
