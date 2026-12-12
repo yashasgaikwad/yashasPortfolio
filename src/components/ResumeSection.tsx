@@ -22,7 +22,7 @@ export function ResumeSection() {
         <SectionHeading
           eyebrow="Resume"
           title="Curriculum Vitae & Academic Profile."
-          subtitle="Preview my structured summary below or download the PDF directly. Replace public/Yashas_Gaikwad_Resume.pdf anytime with your latest PDF."
+          subtitle="Preview my academic and project summary below, inspect the PDF inline, or download a copy."
         />
 
         <motion.div

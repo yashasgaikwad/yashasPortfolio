@@ -16,8 +16,6 @@ export interface ProjectItem {
   thumbnail: string;
   /** Replace null with your GitHub repository URL once published */
   githubUrl: string | null;
-  /** Replace null with your live deployment URL once hosted */
-  liveUrl: string | null;
   status: string;
 }
 
@@ -45,11 +43,9 @@ export interface AchievementCategory {
 }
 
 export interface SocialLinkConfig {
-  id: "email" | "phone" | "github" | "linkedin" | "instagram";
+  id: "email" | "phone" | "github" | "linkedin";
   label: string;
-  /** Replace placeholder display text with your actual handle or address */
   displayValue: string;
-  /** Replace null with your real URL, mailto:, or tel: address */
   href: string | null;
   isPlaceholder: boolean;
 }
@@ -79,10 +75,9 @@ export const portfolioConfig = {
   },
 
   resume: {
-    /** Replace public/Yashas_Gaikwad_Resume.pdf with your own uploaded PDF file */
     fileUrl: "/Yashas_Gaikwad_Resume.pdf",
     downloadName: "Yashas_Gaikwad_Resume.pdf",
-    lastUpdatedLabel: "Editable Resume Template Ready — Drop your PDF in public/",
+    lastUpdatedLabel: "PDF Resume • Yashas Gaikwad",
   },
 
   /**
@@ -174,7 +169,6 @@ export const portfolioConfig = {
       techStack: ["Web & Systems", "Attendance Logic", "GitHub"],
       thumbnail: "/projects/student-attendance.svg",
       githubUrl: "https://github.com/yashasgaikwad/student-attendencessss",
-      liveUrl: null,
       status: "GitHub Project",
     },
     {
@@ -193,7 +187,6 @@ export const portfolioConfig = {
       techStack: ["Library Workflows", "Database & Logic", "GitHub"],
       thumbnail: "/projects/library-management.svg",
       githubUrl: "https://github.com/yashasgaikwad/library-management-",
-      liveUrl: null,
       status: "GitHub Project",
     },
     {
@@ -212,7 +205,6 @@ export const portfolioConfig = {
       techStack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
       thumbnail: "/projects/birthday-website.svg",
       githubUrl: "https://github.com/yashasgaikwad/harnishabirthdaay",
-      liveUrl: null,
       status: "GitHub Project",
     },
     {
@@ -231,8 +223,7 @@ export const portfolioConfig = {
       techStack: ["HTML", "Tailwind CSS", "JavaScript", "WhatsApp Order Flow"],
       thumbnail: "/projects/the-grilled-affairs.svg",
       githubUrl: null,
-      liveUrl: "/demos/the-grilled-affairs.html",
-      status: "Brand Website • Live Demo",
+      status: "Brand Website",
     },
     {
       id: "annas-south-indian-food",
@@ -250,8 +241,7 @@ export const portfolioConfig = {
       techStack: ["HTML", "CSS", "JavaScript", "Vercel"],
       thumbnail: "/projects/annas-south-indian-food.svg",
       githubUrl: null,
-      liveUrl: "https://annas-south-indian-food-yashas18.vercel.app/",
-      status: "Brand Website • Live on Vercel",
+      status: "Brand Website • Vercel",
     },
     {
       id: "personal-websites",
@@ -269,7 +259,6 @@ export const portfolioConfig = {
       techStack: ["HTML", "CSS", "JavaScript", "Responsive UI"],
       thumbnail: "/projects/personal-websites.svg",
       githubUrl: null,
-      liveUrl: null,
       status: "Freelance Showcase",
     },
   ] as ProjectItem[],

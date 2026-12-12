@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Copy,
   Github,
-  Instagram,
   Linkedin,
   Loader2,
   Mail,
@@ -40,8 +39,6 @@ function SocialIcon({ id }: { id: SocialLinkConfig["id"] }) {
       return <Github className={cls} />;
     case "linkedin":
       return <Linkedin className={cls} />;
-    case "instagram":
-      return <Instagram className={cls} />;
   }
 }
 
