@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   CheckCircle2,
-  ExternalLink,
   Eye,
   FolderGit2,
   Github,
@@ -152,19 +151,6 @@ export function ProjectsSection() {
                     <Github className="h-3.5 w-3.5" />
                     GitHub
                   </a>
-
-                  <a
-                    href={project.liveUrl ?? "#projects"}
-                    target={project.liveUrl ? "_blank" : undefined}
-                    rel={project.liveUrl ? "noopener noreferrer" : undefined}
-                    onClick={(e) =>
-                      handleProjectLink(e, project.liveUrl, "Live Demo", project.title)
-                    }
-                    className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    Live Demo
-                  </a>
                 </div>
               </div>
             </motion.article>
@@ -268,23 +254,6 @@ export function ProjectsSection() {
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/60 px-4 py-2 text-xs text-slate-400">
                     <Github className="h-4 w-4" />
                     GitHub URL pending in src/data/portfolio.ts
-                  </span>
-                )}
-
-                {activeProject.liveUrl ? (
-                  <a
-                    href={activeProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 px-5 py-2.5 text-xs font-semibold text-slate-950"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    Launch Live Demo
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/5 px-4 py-2 text-xs text-cyan-300/80">
-                    <ExternalLink className="h-4 w-4" />
-                    Live Demo URL pending in src/data/portfolio.ts
                   </span>
                 )}
               </div>
