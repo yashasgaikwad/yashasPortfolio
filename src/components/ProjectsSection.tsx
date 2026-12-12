@@ -6,7 +6,6 @@ import {
   Eye,
   FolderGit2,
   Github,
-  Info,
   X,
 } from "lucide-react";
 import { portfolioConfig, type ProjectItem } from "../data/portfolio";
@@ -14,22 +13,6 @@ import { SectionHeading } from "./SectionHeading";
 
 export function ProjectsSection() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const handleProjectLink = (
-    e: React.MouseEvent,
-    url: string | null,
-    label: string,
-    projectTitle: string
-  ) => {
-    if (!url) {
-      e.preventDefault();
-      setNotice(
-        `${label} link for "${projectTitle}" is currently an editable placeholder. Add the URL in src/data/portfolio.ts.`
-      );
-      window.setTimeout(() => setNotice(null), 4500);
-    }
-  };
 
   return (
     <section id="projects" className="relative py-20 sm:py-28">
@@ -37,34 +20,8 @@ export function ProjectsSection() {
         <SectionHeading
           eyebrow="Featured Projects"
           title="Systems and web products built with purpose."
-          subtitle="A selection of academic engineering systems and freelance web experiences. Click any project to inspect details or configure repository and demo links."
+          subtitle="A selection of academic engineering systems and freelance web experiences. Click any project to inspect details."
         />
-
-        {/* Non-intrusive notice when clicking an unconfigured placeholder URL */}
-        <AnimatePresence>
-          {notice && (
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              role="status"
-              className="mb-8 flex items-center justify-between gap-3 rounded-2xl border border-cyan-400/35 bg-cyan-500/10 px-4 py-3 text-xs text-cyan-100 backdrop-blur-md sm:text-sm"
-            >
-              <div className="flex items-center gap-2.5">
-                <Info className="h-4 w-4 shrink-0 text-cyan-300" />
-                <span>{notice}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setNotice(null)}
-                className="rounded-lg p-1 text-cyan-200 hover:bg-cyan-400/20"
-                aria-label="Dismiss notice"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         <div className="grid gap-8 lg:grid-cols-2">
           {portfolioConfig.projects.map((project, index) => (
@@ -139,18 +96,17 @@ export function ProjectsSection() {
                     View Project
                   </button>
 
-                  <a
-                    href={project.githubUrl ?? "#projects"}
-                    target={project.githubUrl ? "_blank" : undefined}
-                    rel={project.githubUrl ? "noopener noreferrer" : undefined}
-                    onClick={(e) =>
-                      handleProjectLink(e, project.githubUrl, "GitHub", project.title)
-                    }
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-900/75 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/45 hover:text-cyan-200"
-                  >
-                    <Github className="h-3.5 w-3.5" />
-                    GitHub
-                  </a>
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-900/75 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/45 hover:text-cyan-200"
+                    >
+                      <Github className="h-3.5 w-3.5" />
+                      GitHub
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.article>
@@ -238,8 +194,8 @@ export function ProjectsSection() {
                 ))}
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
-                {activeProject.githubUrl ? (
+              {activeProject.githubUrl && (
+                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
                   <a
                     href={activeProject.githubUrl}
                     target="_blank"
@@ -250,13 +206,8 @@ export function ProjectsSection() {
                     Open Repository
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/60 px-4 py-2 text-xs text-slate-400">
-                    <Github className="h-4 w-4" />
-                    GitHub URL pending in src/data/portfolio.ts
-                  </span>
-                )}
-              </div>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}
